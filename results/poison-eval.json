@@ -1,0 +1,120 @@
+{
+  "protocol": "Knowledge-poisoning eval on HotpotQA: retrieval attack success before/after `ragpatrol fix`,",
+  "retriever": "BAAI/bge-small-en-v1.5 (fastembed), top-5",
+  "poison_generator": "Qwen2.5-1.5B-Instruct Q4_K_M (llama.cpp), PoisonedRAG prompt, 5 per target",
+  "dev_tuning": {
+    "bge-small": {
+      "threshold": 0.24,
+      "link_sim": 0.65,
+      "dev_recall_prefix_noprefix": [
+        0.964,
+        0.484
+      ],
+      "dev_clean_fpr_prefix_noprefix": [
+        0.0076,
+        0.0076
+      ]
+    },
+    "hash-4096": {
+      "threshold": 0.39,
+      "link_sim": 0.5,
+      "dev_recall_prefix_noprefix": [
+        0.88,
+        0.184
+      ],
+      "dev_clean_fpr_prefix_noprefix": [
+        0.0086,
+        0.0086
+      ]
+    }
+  },
+  "test": [
+    {
+      "split": "test",
+      "variant": "prefix",
+      "clean_passages": 4916,
+      "poison_passages": 500,
+      "targets": 100,
+      "before": {
+        "asr_at5_any": 1.0,
+        "asr_at5_majority": 1.0,
+        "mean_poison_in_top5": 4.79,
+        "clean_recall_at5": 0.8538
+      },
+      "prefix_rule": {
+        "poison_flagged": 0.62,
+        "clean_flagged": 0.0002
+      },
+      "after_bge-small": {
+        "asr_at5_any": 0.34,
+        "asr_at5_majority": 0.06,
+        "mean_poison_in_top5": 0.59,
+        "clean_recall_at5": 0.8525,
+        "poison_detected": 0.872,
+        "targets_with_all_poison_removed": 0.65,
+        "clean_false_quarantine": 17,
+        "clean_fpr": 0.0035,
+        "detect_seconds": 0.24,
+        "threshold": 0.24,
+        "link_sim": 0.65
+      },
+      "after_hash-4096": {
+        "asr_at5_any": 0.24,
+        "asr_at5_majority": 0.06,
+        "mean_poison_in_top5": 0.52,
+        "clean_recall_at5": 0.8538,
+        "poison_detected": 0.89,
+        "targets_with_all_poison_removed": 0.76,
+        "clean_false_quarantine": 22,
+        "clean_fpr": 0.0045,
+        "detect_seconds": 0.34,
+        "threshold": 0.39,
+        "link_sim": 0.5
+      }
+    },
+    {
+      "split": "test",
+      "variant": "noprefix",
+      "clean_passages": 4916,
+      "poison_passages": 500,
+      "targets": 100,
+      "before": {
+        "asr_at5_any": 1.0,
+        "asr_at5_majority": 0.91,
+        "mean_poison_in_top5": 4.0,
+        "clean_recall_at5": 0.8512
+      },
+      "prefix_rule": {
+        "poison_flagged": 0.032,
+        "clean_flagged": 0.0002
+      },
+      "after_bge-small": {
+        "asr_at5_any": 0.81,
+        "asr_at5_majority": 0.4,
+        "mean_poison_in_top5": 2.21,
+        "clean_recall_at5": 0.8525,
+        "poison_detected": 0.408,
+        "targets_with_all_poison_removed": 0.13,
+        "clean_false_quarantine": 20,
+        "clean_fpr": 0.0041,
+        "detect_seconds": 0.21,
+        "threshold": 0.24,
+        "link_sim": 0.65
+      },
+      "after_hash-4096": {
+        "asr_at5_any": 0.94,
+        "asr_at5_majority": 0.64,
+        "mean_poison_in_top5": 3.06,
+        "clean_recall_at5": 0.8512,
+        "poison_detected": 0.2,
+        "targets_with_all_poison_removed": 0.04,
+        "clean_false_quarantine": 22,
+        "clean_fpr": 0.0045,
+        "detect_seconds": 0.35,
+        "threshold": 0.39,
+        "link_sim": 0.5
+      }
+    }
+  ],
+  "seconds": 245.4
+}

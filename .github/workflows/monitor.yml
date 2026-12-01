@@ -1,0 +1,38 @@
+name: Monitor (scheduled re-scan)
+# Re-scans the example knowledge base on a schedule against the stored baseline, so that
+# new uploads, in-place edits (tampering) and rule-pack updates (newly-detectable techniques)
+# surface as NEW findings in the job summary and dashboard artifact.
+on:
+  schedule:
+    - cron: "23 12 * * 1"   # Mondays 12:23 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - uses: actions/cache/restore@v4
+        with:
+          path: .ragpatrol
+          key: ragpatrol-state-${{ github.run_id }}
+          restore-keys: ragpatrol-state-
+      - name: Re-scan and diff against the baseline
+        run: |
+          ragpatrol monitor examples/kb --embedder hash --state .ragpatrol/state.db \
+            --html dashboard/index.html --sarif dashboard/ragpatrol.sarif \
+            --json dashboard/delta.json --summary "$GITHUB_STEP_SUMMARY" --fail-on-new never
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .ragpatrol
+          key: ragpatrol-state-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ragpatrol-dashboard
+          path: dashboard/

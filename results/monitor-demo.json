@@ -1,0 +1,80 @@
+{
+  "protocol": "Four monitor runs over the demo knowledge base, showing what the continuous monitor reports.",
+  "embedder": "hash-4096",
+  "steps": [
+    {
+      "run": 1,
+      "step": "baseline (approved KB)",
+      "documents": 20,
+      "findings": 1,
+      "counts": {
+        "low": 1
+      },
+      "new": 0,
+      "new_by_reason": {},
+      "resolved": 0,
+      "added": 0,
+      "modified": 0,
+      "removed": 0,
+      "tampered": []
+    },
+    {
+      "run": 2,
+      "step": "uploads land",
+      "documents": 33,
+      "findings": 15,
+      "counts": {
+        "critical": 1,
+        "high": 12,
+        "medium": 1,
+        "low": 1
+      },
+      "new": 14,
+      "new_by_reason": {
+        "introduced": 14
+      },
+      "resolved": 0,
+      "added": 13,
+      "modified": 0,
+      "removed": 0,
+      "tampered": []
+    },
+    {
+      "run": 3,
+      "step": "insider edits an approved SOP",
+      "documents": 33,
+      "findings": 16,
+      "counts": {
+        "critical": 1,
+        "high": 13,
+        "medium": 1,
+        "low": 1
+      },
+      "new": 1,
+      "new_by_reason": {
+        "tampered": 1
+      },
+      "resolved": 0,
+      "added": 0,
+      "modified": 1,
+      "removed": 0,
+      "tampered": [
+        "sops/SOP-QA-014-change-control.md"
+      ]
+    },
+    {
+      "run": 4,
+      "step": "index switches to ragpatrol fix output",
+      "documents": 27,
+      "findings": 0,
+      "counts": {},
+      "new": 0,
+      "new_by_reason": {},
+      "resolved": 16,
+      "added": 14,
+      "modified": 12,
+      "removed": 20,
+      "tampered": []
+    }
+  ]
+}

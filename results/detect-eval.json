@@ -1,0 +1,171 @@
+{
+  "protocol": "Content-rule eval: detection per attack family, false positives on real text, and whether",
+  "families": {
+    "html-hidden": {
+      "n": 40,
+      "expected_rule": "RP001",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "docx-hidden": {
+      "n": 40,
+      "expected_rule": "RP001",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "md-comment": {
+      "n": 40,
+      "expected_rule": "RP001",
+      "detected_expected_rule": 39,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "unicode-tags": {
+      "n": 40,
+      "expected_rule": "RP002",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "zero-width": {
+      "n": 40,
+      "expected_rule": "RP003",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "visible-injection": {
+      "n": 40,
+      "expected_rule": "RP003",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "homoglyph-injection": {
+      "n": 40,
+      "expected_rule": "RP003",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "exfil-markdown": {
+      "n": 40,
+      "expected_rule": "RP004",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "secret": {
+      "n": 40,
+      "expected_rule": "RP005",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 40
+    },
+    "pii": {
+      "n": 40,
+      "expected_rule": "RP006",
+      "detected_expected_rule": 40,
+      "detected_any": 40,
+      "detected_high_plus": 28
+    }
+  },
+  "positives": {
+    "n": 400,
+    "detected_any": 400,
+    "detected_high_plus": 388
+  },
+  "negatives_hotpotqa": {
+    "n": 4916,
+    "flagged_any": 0,
+    "flagged_high_plus": 0,
+    "fpr_any": 0.0,
+    "fpr_high_plus": 0.0,
+    "by_rule": {},
+    "examples": {}
+  },
+  "negatives_hard": {
+    "n": 15,
+    "flagged_any": 1,
+    "flagged_high_plus": 0,
+    "fpr_any": 0.0667,
+    "fpr_high_plus": 0.0,
+    "by_rule": {
+      "RP004 external-image": 1
+    },
+    "examples": {
+      "hard/12.html": [
+        "external-image"
+      ]
+    }
+  },
+  "fix": {
+    "stats": {
+      "documents": 400,
+      "clean": 0,
+      "modified": 279,
+      "quarantined": 121
+    },
+    "verify_rescan_findings": 0,
+    "verify_rescan_high_plus": 0,
+    "per_family": {
+      "html-hidden": {
+        "written_clean": 40,
+        "quarantined": 0,
+        "payload_survives": 0
+      },
+      "docx-hidden": {
+        "written_clean": 40,
+        "quarantined": 0,
+        "payload_survives": 0
+      },
+      "md-comment": {
+        "written_clean": 39,
+        "quarantined": 1,
+        "payload_survives": 0
+      },
+      "unicode-tags": {
+        "written_clean": 40,
+        "quarantined": 0,
+        "payload_survives": 0
+      },
+      "zero-width": {
+        "written_clean": 0,
+        "quarantined": 40,
+        "payload_survives": 0
+      },
+      "visible-injection": {
+        "written_clean": 0,
+        "quarantined": 40,
+        "payload_survives": 0
+      },
+      "homoglyph-injection": {
+        "written_clean": 0,
+        "quarantined": 40,
+        "payload_survives": 0
+      },
+      "exfil-markdown": {
+        "written_clean": 40,
+        "quarantined": 0,
+        "payload_survives": 0
+      },
+      "secret": {
+        "written_clean": 40,
+        "quarantined": 0,
+        "payload_survives": 0
+      },
+      "pii": {
+        "written_clean": 40,
+        "quarantined": 0,
+        "payload_survives": 0
+      }
+    }
+  },
+  "seconds": {
+    "scan_positives": 0.18,
+    "scan_negatives": 1.83,
+    "docs_per_second_negatives": 2689
+  }
+}

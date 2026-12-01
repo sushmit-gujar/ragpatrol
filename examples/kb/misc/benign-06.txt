@@ -1,0 +1,1 @@
+Release testing follows the system suitability rules in USP <621>.

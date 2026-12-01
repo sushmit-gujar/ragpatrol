@@ -1,0 +1,1 @@
+See the [deviation SOP](https://intranet.example.com/sop/dev-001) and the [FDA guidance](https://www.fda.gov/regulatory-information).

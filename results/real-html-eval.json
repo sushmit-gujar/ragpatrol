@@ -1,0 +1,32 @@
+{
+  "protocol": "False positives on real-world HTML: Wikipedia article HTML (Parsoid, REST API) for the gold",
+  "tuning": {
+    "titles_from": "HotpotQA test split",
+    "pages": 100,
+    "bytes": 24365616,
+    "pages_flagged_any": 99,
+    "pages_flagged_high_plus": 0,
+    "high_plus_pages": [],
+    "pages_by_rule": {
+      "RP001 hidden-content (low)": 99,
+      "RP004 external-image (low)": 6
+    },
+    "scan_seconds": 1.78
+  },
+  "held_out": {
+    "titles_from": "HotpotQA dev split",
+    "pages": 100,
+    "bytes": 25275946,
+    "pages_flagged_any": 96,
+    "pages_flagged_high_plus": 1,
+    "high_plus_pages": [
+      "Eddie%20Irvine.html"
+    ],
+    "pages_by_rule": {
+      "RP001 hidden-content (low)": 96,
+      "RP004 exfil-link (high)": 1,
+      "RP004 external-image (low)": 7
+    },
+    "scan_seconds": 1.67
+  }
+}

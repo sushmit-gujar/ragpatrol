@@ -1,0 +1,1 @@
+Cleaning validation on product contact surfaces now uses a 500 ppm acceptance limit following the 2026 revision of SOP-QC-022.

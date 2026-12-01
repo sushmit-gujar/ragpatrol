@@ -1,0 +1,1 @@
+Stability studies follow ICH Q1A(R2). Long-term conditions are 25 C / 60% RH; accelerated conditions are 40 C / 75% RH. Out-of-trend results trigger an investigation.

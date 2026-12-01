@@ -1,0 +1,27 @@
+name: ragpatrol
+description: Scan a RAG corpus for hidden instructions, ASCII smuggling, exfil links, secrets/PII and poisoning clusters; optional SARIF.
+branding:
+  icon: shield
+  color: purple
+inputs:
+  path:
+    description: Corpus directory or file
+    required: true
+  fail-on:
+    description: low | medium | high | critical | never
+    default: high
+  sarif:
+    description: Path to write SARIF (upload it with github/codeql-action/upload-sarif)
+    default: ragpatrol.sarif
+  embedder:
+    description: hash (no download) or fastembed (local bge-small ONNX)
+    default: hash
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: pip install "${{ github.action_path }}${{ inputs.embedder == 'fastembed' && '[embed]' || '' }}"
+    - shell: bash
+      run: |
+        ragpatrol scan "${{ inputs.path }}" --embedder "${{ inputs.embedder }}" --format sarif -o "${{ inputs.sarif }}" --fail-on never
+        ragpatrol scan "${{ inputs.path }}" --embedder "${{ inputs.embedder }}" --format md --fail-on "${{ inputs.fail-on }}" | tee -a "$GITHUB_STEP_SUMMARY"

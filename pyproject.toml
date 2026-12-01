@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ragpatrol"
+version = "0.1.0"
+description = "Find, fix and monitor poisoned, hidden-instruction and leaky documents in RAG corpora: hidden text, ASCII smuggling, indirect prompt injection, markdown exfiltration links, secrets/PII and coordinated knowledge-poisoning clusters. Offline, no API keys."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Sushmit Gujar", email = "sushmit.gujar@gmail.com" }]
+keywords = ["rag", "security", "prompt-injection", "data-poisoning", "owasp", "llm", "ascii-smuggling", "sarif"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+embed = ["fastembed>=0.4"]
+eval = ["fastembed>=0.4", "pyarrow>=15"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+ragpatrol = "ragpatrol.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sushmit-gujar/ragpatrol"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragpatrol"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B905", "SIM108", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

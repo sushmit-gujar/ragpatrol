@@ -1,0 +1,61 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Demo — find → fix → verify (offline, hash embedder)
+        run: |
+          ragpatrol demo kb
+          ragpatrol scan kb --embedder hash --fail-on never
+          ragpatrol fix kb --embedder hash --out out --verify
+          ! ragpatrol scan kb --embedder hash --fail-on high > /dev/null   # gate must trip on the raw KB
+      - name: Monitor demo is reproducible
+        run: |
+          cp results/monitor-demo.json /tmp/committed.json
+          python evals/monitor_demo.py > /dev/null
+          diff /tmp/committed.json results/monitor-demo.json && echo "monitor demo reproduced exactly"
+
+  embed-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,eval]"
+      - name: Local ONNX embedder (bge-small) path works on the demo KB
+        run: |
+          ragpatrol demo kb
+          ragpatrol scan kb --embedder fastembed --format json -o scan.json --fail-on never
+          python -c "import json; d=json.load(open('scan.json')); c=[f for f in d['findings'] if f['name']=='coordinated-cluster']; print(d['embedder'], len(c), 'cluster members'); assert len(c)==5"
+      - name: Detection eval reproduces the committed numbers (HotpotQA from the HF Hub)
+        env:
+          HOTPOT_PARQUET: data/hotpot/validation-00000-of-00001.parquet
+        run: |
+          cp results/detect-eval.json /tmp/committed.json
+          python evals/eval_detect.py > /dev/null
+          python - <<'PY'
+          import json
+          strip = lambda d: {k: v for k, v in d.items() if k != "seconds"}
+          a = strip(json.load(open("/tmp/committed.json"))); b = strip(json.load(open("results/detect-eval.json")))
+          assert a == b, "detect-eval drifted"
+          print("detection eval reproduced exactly:", b["positives"], b["negatives_hotpotqa"]["fpr_high_plus"])
+          PY
